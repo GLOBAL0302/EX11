@@ -36,7 +36,7 @@ const userSchema = new Schema<IUserFields, IUserModel, IUserMethods>({
   },
   phoneNumber:{
      type:String,
-    required:[true, "phone Number is required"]
+    required:[true, "Phone Number is required"]
   },
   token: {
     type: String,
