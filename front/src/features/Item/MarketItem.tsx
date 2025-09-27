@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import type { IMarketItem } from '../../types';
 import { apiUrl } from '../../GlobalConstant';
@@ -15,8 +15,10 @@ import {
   DialogTitle,
   Typography,
 } from '@mui/material';
-import { useAppSelector } from '../../app/hooks';
+import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import { selectUser } from '../User/usersSlice';
+import { deleteMarketItemThunk, fetchMarketItemsThunk } from './itemThunks';
+import { useNavigate } from 'react-router-dom';
 
 interface Props {
   item: IMarketItem;
@@ -25,6 +27,19 @@ interface Props {
 const MarketItem: React.FC<Props> = ({ item }) => {
   const [open, setOpen] = React.useState(false);
   const currentUser = useAppSelector(selectUser);
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+
+  const onCLickDelete = async () => {
+    try {
+      await dispatch(deleteMarketItemThunk(item._id)).unwrap();
+      await dispatch(fetchMarketItemsThunk('all')).unwrap();
+      handleClose();
+      navigate('/');
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -79,12 +94,15 @@ const MarketItem: React.FC<Props> = ({ item }) => {
               <Typography gutterBottom variant="h5" component="div">
                 {item.user.displayName}
               </Typography>
+              <Typography gutterBottom variant="h5" component="div">
+                {item.user.phoneNumber}
+              </Typography>
             </CardContent>
             <DialogContentText id="alert-dialog-description"></DialogContentText>
           </DialogContent>
           <DialogActions>
             {item.user._id === currentUser?._id && (
-              <Button variant="contained" color="error" onClick={handleClose} autoFocus>
+              <Button variant="contained" color="error" onClick={onCLickDelete} autoFocus>
                 Delete
               </Button>
             )}

@@ -12,7 +12,6 @@ const MarketItems = () => {
   if (categoryId == undefined) {
     categoryId = 'all';
   }
-  const allMarketItems = useAppSelector(selectMarketItem);
   const dispatch = useAppDispatch();
   const allItems = useAppSelector(selectMarketItem);
   const fetchingItems = useAppSelector(selectFetchingMarketItems);

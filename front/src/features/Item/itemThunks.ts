@@ -36,3 +36,12 @@ export const submitMarketItemThunk = createAsyncThunk<
     throw error;
   }
 });
+
+export const deleteMarketItemThunk = createAsyncThunk<void, string, { state: RootState }>(
+  'items/deleteMarketItemThunk',
+  async (itemId, thunkApi) => {
+    const token = thunkApi.getState().user.user?.token;
+    const { data } = await axiosApi.delete(`/items/${itemId}`, { headers: { Authorization: token } });
+    return data;
+  },
+);

@@ -3,6 +3,8 @@ import { Error } from 'mongoose';
 import auth, { RequestWithUser } from '../middleware/auth';
 import { imagesUpload } from '../middleware/multer';
 import Item from '../models/Item';
+import { IMarketItem } from '../types';
+import { error } from 'console';
 
 const itemsRouter = express.Router();
 
@@ -69,7 +71,19 @@ itemsRouter.post('/', auth, imagesUpload.single('image'), async (req, res, next)
   }
 });
 
-itemsRouter.delete('/', async (req, res, next) => {
+itemsRouter.delete('/:itemId', auth, async (req, res, next) => {
+  const user = (req as RequestWithUser).user;
+  const { itemId } = req.params;
+  const item = await Item.findOne<IMarketItem>({ _id: itemId });
+  if (!item) {
+    return;
+  }
+  const isPermitted = item.user.toString() === user._id.toString();
+  if (!isPermitted) {
+    res.status(403).send({ error: 'Not Permitted' });
+  }
+  await Item.deleteOne({ _id: itemId });
+  res.status(200).send({ message: 'Item Deleted successfully' });
   try {
   } catch (error) {
     if (error instanceof Error.ValidationError) {
