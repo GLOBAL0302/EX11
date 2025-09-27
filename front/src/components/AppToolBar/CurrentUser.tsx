@@ -1,11 +1,10 @@
-import { Button, Menu, MenuItem, Typography } from '@mui/material';
-import type { IUser } from '../../types';
-import { useState, type MouseEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useAppDispatch } from '../../app/hooks';
-import { unsetUser } from '../../features/usersSlice';
-import { logOutThunk } from '../../features/usersThunk';
-
+import { Button, Menu, MenuItem, Typography } from "@mui/material";
+import type { IUser } from "../../types";
+import { useState, type MouseEvent } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAppDispatch } from "../../app/hooks";
+import { unsetUser } from "../../features/User/usersSlice";
+import { logOutThunk } from "../../features/User/usersThunk";
 
 interface Props {
   user: IUser;
@@ -31,20 +30,24 @@ const CurrentUser: React.FC<Props> = ({ user }) => {
     await dispatch(unsetUser());
   };
 
-  const gotoAddPost = () => {
+  const gotoAddItem = () => {
     handleClose();
-    navigate('/addPost');
+    navigate("/addItem");
   };
   return (
     <>
       <Button
         id="basic-button"
-        aria-controls={open ? 'basic-menu' : undefined}
+        aria-controls={open ? "basic-menu" : undefined}
         aria-haspopup="true"
-        aria-expanded={open ? 'true' : undefined}
+        aria-expanded={open ? "true" : undefined}
         onClick={handleClick}
       >
-        <Typography component="p" variant="body2" className="mr-2 underline underline-offset-8 text-white">
+        <Typography
+          component="p"
+          variant="body2"
+          className="mr-2 underline underline-offset-8 text-white"
+        >
           {user.displayName}
         </Typography>
       </Button>
@@ -55,12 +58,12 @@ const CurrentUser: React.FC<Props> = ({ user }) => {
         onClose={handleClose}
         slotProps={{
           list: {
-            'aria-labelledby': 'basic-button',
+            "aria-labelledby": "basic-button",
           },
         }}
       >
         <MenuItem onClick={handleLogOut}>LogOut</MenuItem>
-        <MenuItem onClick={gotoAddPost}>Add Post</MenuItem>
+        <MenuItem onClick={gotoAddItem}>Add Item</MenuItem>
       </Menu>
     </>
   );

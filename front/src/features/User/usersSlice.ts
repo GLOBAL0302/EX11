@@ -1,6 +1,7 @@
-import { createSlice } from '@reduxjs/toolkit';
-import type { IGlobalError, IUser, ValidationError } from '../types';
-import { loginThunk, signinThunk } from './usersThunk';
+import { createSlice } from "@reduxjs/toolkit";
+import type { IGlobalError, IUser, ValidationError } from "../../types";
+import { loginThunk, signinThunk } from "./usersThunk";
+
 
 interface userInitialState {
   user: IUser | null;
@@ -19,7 +20,7 @@ const initialState: userInitialState = {
 };
 
 const userSlice = createSlice({
-  name: 'user',
+  name: "user",
   initialState,
   reducers: {
     unsetUser: (state) => {

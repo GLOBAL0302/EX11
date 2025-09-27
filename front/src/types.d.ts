@@ -1,3 +1,19 @@
+export interface IMarketItem{
+    title:string,
+    desciption:string,
+    image:string,
+    category:string
+    price:string
+}
+
+export interface IMarketItemMutation{
+    title:string,
+    description:string,
+    image:File | null,
+    category:string
+    price:string
+}
+
 export interface IUser {
   _id: string;
   username: string;

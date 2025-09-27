@@ -4,7 +4,7 @@ import { useAppSelector } from "../../app/hooks";
 
 import CurrentUser from "./CurrentUser";
 import Incognito from "./Incognito";
-import { selectUser } from "../../features/usersSlice";
+import { selectUser } from "../../features/User/usersSlice";
 
 const AppToolBar = () => {
   const navigate = useNavigate();

@@ -1,17 +1,25 @@
-import { Avatar, Box, Button, Grid, Link, TextField, Typography } from '@mui/material';
-import LockIcon from '@mui/icons-material/Lock';
-import { useState } from 'react';
-import { Link as RouterLink, useNavigate } from 'react-router-dom';
+import {
+  Avatar,
+  Box,
+  Button,
+  Grid,
+  Link,
+  TextField,
+  Typography,
+} from "@mui/material";
+import LockIcon from "@mui/icons-material/Lock";
+import { useState } from "react";
+import { Link as RouterLink, useNavigate } from "react-router-dom";
 
-import { selectUserSigninError, selectUserSigninLoading } from './usersSlice';
-import { signinThunk } from './usersThunk';
-import { useAppDispatch, useAppSelector } from '../app/hooks';
+import { selectUserSigninError, selectUserSigninLoading } from "./usersSlice";
+import { signinThunk } from "./usersThunk";
+import { useAppDispatch, useAppSelector } from "../../app/hooks";
 
 const initalStateUserMutation = {
-  username: '',
-  password: '',
-  displayName:"",
-  phoneNumber:""
+  username: "",
+  password: "",
+  displayName: "",
+  phoneNumber: "",
 };
 
 const SigninUser = () => {
@@ -34,13 +42,15 @@ const SigninUser = () => {
     e.preventDefault();
     try {
       await dispatch(signinThunk(userMutation)).unwrap();
-      navigate('/');
+      navigate("/");
     } catch (error) {
       console.error(error);
     }
   };
 
-  const handleUserMutation = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
+  const handleUserMutation = (
+    e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>
+  ) => {
     const { value, name } = e.target;
     setUserMutation((prevState) => ({
       ...prevState,
@@ -56,7 +66,11 @@ const SigninUser = () => {
         <Typography variant="h4" component="h5">
           Sign in
         </Typography>
-        <Box component="form" onSubmit={onSubmitSignin} className="w-96 flex flex-col gap-2">
+        <Box
+          component="form"
+          onSubmit={onSubmitSignin}
+          className="w-96 flex flex-col gap-2"
+        >
           <TextField
             id="username"
             name="username"
@@ -66,8 +80,8 @@ const SigninUser = () => {
             onChange={handleUserMutation}
             type="text"
             autoComplete="new-user"
-            error={Boolean(getFieldError('username'))}
-            helperText={getFieldError('username')}
+            error={Boolean(getFieldError("username"))}
+            helperText={getFieldError("username")}
           />
           <TextField
             id="password"
@@ -78,10 +92,10 @@ const SigninUser = () => {
             onChange={handleUserMutation}
             type="password"
             autoComplete="new-password"
-            error={Boolean(getFieldError('password'))}
-            helperText={getFieldError('password')}
+            error={Boolean(getFieldError("password"))}
+            helperText={getFieldError("password")}
           />
-            <TextField
+          <TextField
             id="displayName"
             label="Display Name"
             name="displayName"
@@ -90,10 +104,10 @@ const SigninUser = () => {
             onChange={handleUserMutation}
             type="text"
             autoComplete="new-phoneNumber"
-            error={Boolean(getFieldError('displayName'))}
-            helperText={getFieldError('displayName')}
+            error={Boolean(getFieldError("displayName"))}
+            helperText={getFieldError("displayName")}
           />
-            <TextField
+          <TextField
             id="phoneNumber"
             label="Phone Number"
             name="phoneNumber"
@@ -102,10 +116,16 @@ const SigninUser = () => {
             onChange={handleUserMutation}
             type="text"
             autoComplete="new-phoneNumber"
-            error={Boolean(getFieldError('phoneNumber'))}
-            helperText={getFieldError('phoneNumber')}
+            error={Boolean(getFieldError("phoneNumber"))}
+            helperText={getFieldError("phoneNumber")}
           />
-          <Button disabled={signinLoading} loading={signinLoading} variant="contained" color="primary" type="submit">
+          <Button
+            disabled={signinLoading}
+            loading={signinLoading}
+            variant="contained"
+            color="primary"
+            type="submit"
+          >
             Signin
           </Button>
           <Grid>

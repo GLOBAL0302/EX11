@@ -11,8 +11,8 @@ import {
   persistReducer,
   persistStore,
 } from "redux-persist";
-import { userReducer } from "../features/usersSlice";
-
+import { userReducer } from "../features/User/usersSlice";
+import { marketItem } from "../features/Item/ItemSlice";
 
 const usersPersistConfig = {
   key: "store:users",
@@ -22,6 +22,7 @@ const usersPersistConfig = {
 
 const rootReducer = combineReducers({
   user: persistReducer(usersPersistConfig, userReducer),
+  marketItem:marketItem
 });
 
 export const store = configureStore({
