@@ -5,10 +5,13 @@ import type { RootState } from '../../app/app';
 import { isAxiosError } from 'axios';
 import type { IGlobalError, IMarketItem, IMarketItemMutation } from '../../types';
 
-export const fetchMarketItemsThunk = createAsyncThunk<IMarketItem[], void>('items/fetchMarketItemsThunk', async () => {
-  const { data } = await axiosApi.get<IMarketItem[]>('/items');
-  return data;
-});
+export const fetchMarketItemsThunk = createAsyncThunk<IMarketItem[], string>(
+  'items/fetchMarketItemsThunk',
+  async (categoryId) => {
+    const { data } = await axiosApi.get<IMarketItem[]>(`/items/${categoryId}`);
+    return data;
+  },
+);
 
 export const submitMarketItemThunk = createAsyncThunk<
   void,

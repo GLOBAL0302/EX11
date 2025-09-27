@@ -1,9 +1,11 @@
 export interface IMarketItem {
+  _id: string;
   title: string;
-  desciption: string;
+  description: string;
   image: string;
   category: string;
-  price: string;
+  price: number;
+  user: IUser;
 }
 
 export interface IMarketItemMutation {

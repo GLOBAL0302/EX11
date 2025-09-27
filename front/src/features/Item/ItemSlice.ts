@@ -44,7 +44,7 @@ const marketItemSlice = createSlice({
       });
   },
   selectors: {
-    selectPosts: (state) => state.marketItems,
+    selectMarketItem: (state) => state.marketItems,
     selectFetchingMarketItems: (state) => state.fetchingMarketItems,
     selectSubmittingMarketItems: (state) => state.submittingMarketItems,
     selectPostResponseError: (state) => state.postResponseError,
@@ -52,5 +52,5 @@ const marketItemSlice = createSlice({
 });
 
 export const marketItem = marketItemSlice.reducer;
-export const { selectPosts, selectFetchingMarketItems, selectPostResponseError, selectSubmittingMarketItems } =
+export const { selectMarketItem, selectFetchingMarketItems, selectPostResponseError, selectSubmittingMarketItems } =
   marketItemSlice.selectors;

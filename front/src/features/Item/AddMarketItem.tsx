@@ -63,9 +63,6 @@ const AddMarketItem = () => {
 
   const onSubmitPostForm = async (e: React.ChangeEvent<HTMLFormElement>) => {
     e.preventDefault();
-
-    console.log(marketItemForm);
-
     try {
       await dispatch(submitMarketItemThunk(marketItemForm)).unwrap();
       navigate('/');
@@ -146,9 +143,7 @@ const AddMarketItem = () => {
           <MenuItem value="" disabled>
             Select Type
           </MenuItem>
-          {CATEGORIES.map((item) => (
-            <MenuItem value={item}>{item.toLocaleUpperCase()}</MenuItem>
-          ))}
+          {CATEGORIES.map((item) => item != 'all' && <MenuItem value={item}>{item.toLocaleUpperCase()}</MenuItem>)}
         </Select>
 
         <Button disabled={submittingItem} loading={submittingItem} variant="contained" color="primary" type="submit">

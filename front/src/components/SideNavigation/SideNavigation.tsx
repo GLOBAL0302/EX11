@@ -10,7 +10,7 @@ const SideNavigation = () => {
     navigate(`/${value}`);
   };
   return (
-    <div>
+    <div className="mr-auto">
       <Toolbar />
       <Divider />
       <List>

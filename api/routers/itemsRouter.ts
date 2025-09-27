@@ -6,8 +6,12 @@ import Item from '../models/Item';
 
 const itemsRouter = express.Router();
 
-itemsRouter.get('/', async (req, res, next) => {
+itemsRouter.get('/:categoryId', async (req, res, next) => {
+  const { categoryId } = req.params;
   try {
+    let filter = categoryId === 'all' ? {} : { category: categoryId };
+    const items = await Item.find(filter).populate('user', 'displayName phoneNumber');
+    res.status(200).send(items);
   } catch (error) {
     if (error instanceof Error.ValidationError) {
       res.status(400).send(error);
