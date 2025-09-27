@@ -30,13 +30,13 @@ const userSchema = new Schema<IUserFields, IUserModel, IUserMethods>({
     type: String,
     required: [true, 'password is require'],
   },
-  displayName:{
-    type:String,
-    required:[true, "Display name is required"]
+  displayName: {
+    type: String,
+    required: [true, 'Display name is required'],
   },
-  phoneNumber:{
-     type:String,
-    required:[true, "Phone Number is required"]
+  phoneNumber: {
+    type: String,
+    required: [true, 'Phone Number is required'],
   },
   token: {
     type: String,

@@ -1,13 +1,10 @@
-import styled from "@emotion/styled";
-import type { IMarketItemMutation } from "../../types";
-import { useState } from "react";
-import {
-  selectPostResponseError,
-  selectSubmittingMarketItems,
-} from "./ItemSlice";
-import { useAppDispatch, useAppSelector } from "../../app/hooks";
-import { useNavigate } from "react-router-dom";
-import { submitMarketItemThunk } from "./itemThunks";
+import styled from '@emotion/styled';
+import type { IMarketItemMutation } from '../../types';
+import { useState } from 'react';
+import { selectPostResponseError, selectSubmittingMarketItems } from './ItemSlice';
+import { useAppDispatch, useAppSelector } from '../../app/hooks';
+import { useNavigate } from 'react-router-dom';
+import { submitMarketItemThunk } from './itemThunks';
 import {
   Alert,
   Avatar,
@@ -18,45 +15,40 @@ import {
   TextField,
   Typography,
   type SelectChangeEvent,
-} from "@mui/material";
-import PostAddIcon from "@mui/icons-material/PostAdd";
-import CloudUploadIcon from "@mui/icons-material/CloudUpload";
-import DownloadIcon from "@mui/icons-material/Download";
-import { CATEGORIES } from "../../GlobalConstant";
+} from '@mui/material';
+import PostAddIcon from '@mui/icons-material/PostAdd';
+import CloudUploadIcon from '@mui/icons-material/CloudUpload';
+import DownloadIcon from '@mui/icons-material/Download';
+import { CATEGORIES } from '../../GlobalConstant';
 
-const VisuallyHiddenInput = styled("input")({
-  clip: "rect(0 0 0 0)",
-  clipPath: "inset(50%)",
+const VisuallyHiddenInput = styled('input')({
+  clip: 'rect(0 0 0 0)',
+  clipPath: 'inset(50%)',
   height: 1,
-  overflow: "hidden",
-  position: "absolute",
+  overflow: 'hidden',
+  position: 'absolute',
   bottom: 0,
   left: 0,
-  whiteSpace: "nowrap",
+  whiteSpace: 'nowrap',
   width: 1,
 });
 
 const initialState = {
-  title: "",
-  price:"",
-  description: "",
-  category: "",
+  title: '',
+  price: '',
+  description: '',
+  category: '',
   image: null,
 };
 
 const AddMarketItem = () => {
-  const [marketItemForm, setMarketItemForm] =
-    useState<IMarketItemMutation>(initialState);
+  const [marketItemForm, setMarketItemForm] = useState<IMarketItemMutation>(initialState);
   const submittingItem = useAppSelector(selectSubmittingMarketItems);
   const submitError = useAppSelector(selectPostResponseError);
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
-  const onChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >
-  ) => {
+  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setMarketItemForm((prevState) => ({
       ...prevState,
@@ -74,12 +66,12 @@ const AddMarketItem = () => {
 
     console.log(marketItemForm);
 
-    // try {
-    //   await dispatch(submitMarketItemThunk(marketItemForm)).unwrap();
-    //   navigate("/");
-    // } catch (e) {
-    //   console.error(e);
-    // }
+    try {
+      await dispatch(submitMarketItemThunk(marketItemForm)).unwrap();
+      navigate('/');
+    } catch (e) {
+      console.error(e);
+    }
   };
 
   const handleImage = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -101,11 +93,7 @@ const AddMarketItem = () => {
         Add Item
       </Typography>
       {submitError && <Alert severity="error">{submitError.error}</Alert>}
-      <Box
-        component="form"
-        onSubmit={onSubmitPostForm}
-        className="w-96 flex flex-col gap-2"
-      >
+      <Box component="form" onSubmit={onSubmitPostForm} className="w-96 flex flex-col gap-2">
         <TextField
           id="title"
           name="title"
@@ -115,9 +103,8 @@ const AddMarketItem = () => {
           variant="filled"
           onChange={onChange}
           type="text"
-          
         />
-         <TextField
+        <TextField
           id="price"
           name="price"
           value={marketItemForm.price}
@@ -138,26 +125,17 @@ const AddMarketItem = () => {
           className="border-2 p-2 "
         />
         <Button
-          color={marketItemForm.image ? "success" : "primary"}
+          color={marketItemForm.image ? 'success' : 'primary'}
           component="label"
           role={undefined}
           variant="contained"
           tabIndex={-1}
-          startIcon={
-            marketItemForm.image ? <CloudUploadIcon /> : <DownloadIcon />
-          }
+          startIcon={marketItemForm.image ? <CloudUploadIcon /> : <DownloadIcon />}
         >
-          {marketItemForm.image ? marketItemForm.image.name : "Upload files"}
-          <VisuallyHiddenInput
-            name="image"
-            id="image"
-            type="file"
-            onChange={handleImage}
-            multiple
-          />
+          {marketItemForm.image ? marketItemForm.image.name : 'Upload files'}
+          <VisuallyHiddenInput name="image" id="image" type="file" onChange={handleImage} multiple />
         </Button>
         <Select
-          required
           labelId="Category"
           id="category"
           name="category"
@@ -173,13 +151,7 @@ const AddMarketItem = () => {
           ))}
         </Select>
 
-        <Button
-          disabled={submittingItem}
-          loading={submittingItem}
-          variant="contained"
-          color="primary"
-          type="submit"
-        >
+        <Button disabled={submittingItem} loading={submittingItem} variant="contained" color="primary" type="submit">
           Submit Post
         </Button>
       </Box>

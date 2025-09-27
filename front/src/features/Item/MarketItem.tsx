@@ -1,9 +1,7 @@
-import React from 'react'
+import React from 'react';
 
 const MarketItem = () => {
-  return (
-    <div>MarketItem</div>
-  )
-}
+  return <div>MarketItem</div>;
+};
 
-export default MarketItem
+export default MarketItem;

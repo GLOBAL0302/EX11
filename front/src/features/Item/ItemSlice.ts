@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import type { IGlobalError, IMarketItem} from '../../types';
+import type { IGlobalError, IMarketItem } from '../../types';
 import { fetchMarketItemsThunk, submitMarketItemThunk } from './itemThunks';
 
 interface initialStateInterface {
@@ -19,7 +19,7 @@ const marketItemSlice = createSlice({
   initialState,
   reducers: {},
   extraReducers: (builder) => {
-      builder
+    builder
       .addCase(fetchMarketItemsThunk.pending, (state) => {
         state.fetchingMarketItems = true;
       })
@@ -31,7 +31,7 @@ const marketItemSlice = createSlice({
         state.fetchingMarketItems = false;
       });
     builder
-    
+
       .addCase(submitMarketItemThunk.pending, (state) => {
         state.submittingMarketItems = true;
       })
@@ -52,4 +52,5 @@ const marketItemSlice = createSlice({
 });
 
 export const marketItem = marketItemSlice.reducer;
-export const { selectPosts, selectFetchingMarketItems,selectPostResponseError,selectSubmittingMarketItems } = marketItemSlice.selectors;
+export const { selectPosts, selectFetchingMarketItems, selectPostResponseError, selectSubmittingMarketItems } =
+  marketItemSlice.selectors;

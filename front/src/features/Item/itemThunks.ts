@@ -10,26 +10,26 @@ export const fetchMarketItemsThunk = createAsyncThunk<IMarketItem[], void>('item
   return data;
 });
 
-
-export const submitMarketItemThunk = createAsyncThunk<void, IMarketItemMutation, { rejectValue: IGlobalError; state: RootState }>(
-  'items/submitMarketItemThunk',
-  async (postMutation, thunkApi) => {
-    const postData = new FormData();
-    const keys = Object.keys(postMutation) as (keyof IMarketItemMutation)[];
-    keys.forEach((key) => {
-      const value = postMutation[key];
-      if (value !== null) {
-        postData.append(key, value);
-      }
-    });
-    try {
-      const token = thunkApi.getState().user.user?.token;
-      await axiosApi.post('/items', postData, { headers: { Authorization: token } });
-    } catch (error) {
-      if (isAxiosError(error) && error.response && error.response.status === 400) {
-        return thunkApi.rejectWithValue(error.response.data);
-      }
-      throw error;
+export const submitMarketItemThunk = createAsyncThunk<
+  void,
+  IMarketItemMutation,
+  { rejectValue: IGlobalError; state: RootState }
+>('items/submitMarketItemThunk', async (postMutation, thunkApi) => {
+  const postData = new FormData();
+  const keys = Object.keys(postMutation) as (keyof IMarketItemMutation)[];
+  keys.forEach((key) => {
+    const value = postMutation[key];
+    if (value !== null) {
+      postData.append(key, value);
     }
-  },
-);
+  });
+  try {
+    const token = thunkApi.getState().user.user?.token;
+    await axiosApi.post('/items', postData, { headers: { Authorization: token } });
+  } catch (error) {
+    if (isAxiosError(error) && error.response && error.response.status === 400) {
+      return thunkApi.rejectWithValue(error.response.data);
+    }
+    throw error;
+  }
+});
